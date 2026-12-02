@@ -1,4 +1,4 @@
-title: "[Accessibility Interop Pain Points] "
+title: "What is your a11y interop pain?"
 body:
   - type: markdown
     attributes:
@@ -17,7 +17,6 @@ body:
       placeholder: e.g. aria-describedby, <dialog>, popover, forced-colors, ElementInternals
     validations:
       required: true
-
   - type: textarea
     id: context
     attributes:
@@ -25,7 +24,6 @@ body:
       description: How you were using it and what else was involved. For example, "aria-describedby on a button inside a <dialog> opened with showModal(), pointing at an element in a shadow root".
     validations:
       required: true
-
   - type: dropdown
     id: area
     attributes:
@@ -49,7 +47,6 @@ body:
         - Other
     validations:
       required: true
-
   - type: textarea
     id: what-happened
     attributes:
@@ -57,21 +54,18 @@ body:
       description: What you expected compared with what happened. For example, what a screen reader announced, where focus went, or what got lost in forced colors mode.
     validations:
       required: true
-
   - type: input
     id: repro-link
     attributes:
       label: Reduced test case (link)
       description: A CodePen, JSFiddle, gist or live page that shows the problem, stripped down as far as you can.
       placeholder: https://codepen.io/...
-
   - type: textarea
     id: repro-code
     attributes:
       label: Reduced test case (code)
       description: Or paste a minimal example here.
       render: html
-
   - type: dropdown
     id: suspected-cause
     attributes:
@@ -86,7 +80,6 @@ body:
         - Docs or guidance is unclear, missing, contradicts itself or wrong
         - Testing tool
         - Don't know
-
   - type: dropdown
     id: outcome
     attributes:
@@ -100,31 +93,27 @@ body:
         - Still stuck
     validations:
       required: true
-
   - type: textarea
     id: workaround
     attributes:
       label: Workaround details
       description: What you did instead, and what it costs (extra code, worse experience for some users, maintenance).
-
   - type: dropdown
     id: compliance
     attributes:
       label: Does this affect compliance?
       options:
-        - Yes, it stops us meeting a requirement
-        - Yes, we meet it on paper but it fails for some users in practice
-        - Not sure
-        - No
+        - "Yes, it stops us meeting a requirement"
+        - "Yes, we meet it on paper but it fails for some users in practice"
+        - "Not sure"
+        - "No"
     validations:
       required: true
-
   - type: textarea
     id: compliance-details
     attributes:
       label: Compliance details
       description: If you answered yes, which standard, criterion or law, and how this affects it. For example WCAG 2.2 success criterion 4.1.2 (Name, Role, Value), EN 301 549, the European Accessibility Act, the ADA or Section 508. Tell us too if an audit, customer, procurement process or regulator raised it.
-
   - type: checkboxes
     id: browsers
     attributes:
@@ -139,14 +128,12 @@ body:
         - label: Opera
         - label: None
         - label: Other (add it in the versions box)
-
   - type: Browser version &/or other browser
     id: browser-version
     attributes:
       label: Browser version &/or other browser name
       description: Leave blank if you don't know.
       placeholder: v124.5 or Servo v1 or Servo
-
   - type: checkboxes
     id: operating-systems
     attributes:
@@ -160,14 +147,12 @@ body:
         - label: Linux
         - label: None
         - label: Other (add it in the versions box)
-
   - type: OS version &/or other operating system
     id: operating-system-version
     attributes:
       label: Operating system version &/or other operating system
       description: Leave blank if you don't know.
       placeholder: v11 or Chrome OS v1 or Chrome OS
-
   - type: checkboxes
     id: assistive-tech
     attributes:
@@ -185,21 +170,18 @@ body:
         - label: No AT (keyboard only, zoom or display settings)
         - label: Not applicable
         - label: Other (add it in the versions box)
-
   - type: AT version &/or other AT
     id: at-version
     attributes:
       label: Assistive Technology version &/or other AT
       description: Leave blank if you don't know.
       placeholder: 2025.3 or Orca v1 or Orca
-
   - type: input
     id: mdn-page
     attributes:
       label: MDN page for the feature
       description: Leave blank if there isn't one.
       placeholder: https://developer.mozilla.org/en-US/docs/Web/...
-
   - type: dropdown
     id: baseline
     attributes:
@@ -210,7 +192,6 @@ body:
         - Limited availability
         - No Baseline status shown
         - Didn't check
-
   - type: dropdown
     id: compat-table
     attributes:
@@ -221,7 +202,6 @@ body:
         - Yes, it shows no or partial support where it broke for me
         - There's no compatibility table for this
         - Didn't check
-
   - type: textarea
     id: links
     attributes:
