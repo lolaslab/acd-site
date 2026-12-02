@@ -1,6 +1,6 @@
 title:
-  attributes:
-    placeholder: "What's your pain?"
+#  attributes:
+#    placeholder: "What's your pain?"
 body:
   - type: markdown
     attributes:
