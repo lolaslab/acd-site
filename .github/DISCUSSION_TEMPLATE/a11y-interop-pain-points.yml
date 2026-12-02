@@ -1,4 +1,6 @@
-title: "What is your a11y interop pain?"
+title:
+  attributes:
+    placeholder: "What's your pain?"
 body:
   - type: markdown
     attributes:
@@ -128,7 +130,7 @@ body:
         - label: Opera
         - label: None
         - label: Other (add it in the versions box)
-  - type: Browser version &/or other browser
+  - type: input
     id: browser-version
     attributes:
       label: Browser version &/or other browser name
@@ -147,7 +149,7 @@ body:
         - label: Linux
         - label: None
         - label: Other (add it in the versions box)
-  - type: OS version &/or other operating system
+  - type: input
     id: operating-system-version
     attributes:
       label: Operating system version &/or other operating system
@@ -170,7 +172,7 @@ body:
         - label: No AT (keyboard only, zoom or display settings)
         - label: Not applicable
         - label: Other (add it in the versions box)
-  - type: AT version &/or other AT
+  - type: input
     id: at-version
     attributes:
       label: Assistive Technology version &/or other AT
