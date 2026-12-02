@@ -187,7 +187,6 @@ body:
     attributes:
       label: Baseline status shown on MDN
       options:
-        - Baseline Widely available
         - Baseline Newly available
         - Limited availability
         - No Baseline status shown
