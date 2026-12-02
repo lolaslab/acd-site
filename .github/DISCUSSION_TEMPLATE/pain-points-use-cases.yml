@@ -1,0 +1,175 @@
+title: "[Pain point] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing this. We're collecting accessibility interop pain points: places where the same code gives people a different accessible experience depending on the browser, assistive technology (AT) or operating system. We use these reports to understand where developers struggle and to look for patterns. **We can't fix bugs or pass them on to browsers or AT vendors from here.**
+
+        **One pain point per thread.** If you've hit more than one problem, post each one separately. If someone has already posted the same problem, reply in their thread instead with your setup (browser, AT, OS and versions), what you did about it, and any compliance impact.
+
+        Not sure it counts? Post it anyway. Partial reports help.
+
+  - type: input
+    id: feature
+    attributes:
+      label: Which feature were you using?
+      description: The HTML element, ARIA attribute, CSS property or API.
+      placeholder: e.g. aria-describedby, <dialog>, popover, forced-colors, ElementInternals
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: In what context?
+      description: How you were using it and what else was involved. For example, "aria-describedby on a button inside a <dialog> opened with showModal(), pointing at an element in a shadow root".
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Pick all that apply.
+      multiple: true
+      options:
+        - Accessible name or description
+        - ARIA roles, states and properties
+        - Native HTML element semantics
+        - Live regions and announcements
+        - Focus management
+        - Keyboard interaction
+        - Forms and validation
+        - Dialogs, popovers and menus
+        - Tables and grids
+        - CSS that changes accessibility (display, content, forced colors, reduced motion)
+        - Shadow DOM and web components
+        - Zoom, reflow and text spacing
+        - Media (captions, audio description)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What went wrong?
+      description: What you expected compared with what happened. For example, what a screen reader announced, where focus went, or what got lost in forced colors mode.
+    validations:
+      required: true
+
+  - type: textarea
+    id: setups
+    attributes:
+      label: Where does it break, and where does it work?
+      description: List every browser, assistive technology or combination you tested, including the ones that work. Comparing them is how we find the interop gap. Leave out anything you didn't test.
+      placeholder: |
+        | Browser + version | AT + version | OS | Result |
+        |---|---|---|---|
+        | Chrome 142 | NVDA 2025.3 | Windows 11 | Works |
+        | Firefox 145 | NVDA 2025.3 | Windows 11 | State not announced |
+        | Safari 26 | VoiceOver | macOS 26 | Name not announced |
+    validations:
+      required: true
+
+  - type: input
+    id: repro-link
+    attributes:
+      label: Reduced test case (link)
+      description: A CodePen, JSFiddle, gist or live page that shows the problem, stripped down as far as you can.
+      placeholder: https://codepen.io/...
+
+  - type: textarea
+    id: repro-code
+    attributes:
+      label: Reduced test case (code)
+      description: Or paste a minimal example here.
+      render: html
+
+  - type: dropdown
+    id: suspected-cause
+    attributes:
+      label: Where do you think the problem is?
+      description: Pick all that apply. Your best guess is fine.
+      multiple: true
+      options:
+        - Browser
+        - Assistive technology
+        - Operating system accessibility API
+        - The spec is unclear, missing or contradicts itself
+        - Docs or guidance are wrong or missing
+        - Testing tool
+        - Don't know
+
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: What did you do about it?
+      options:
+        - Found a workaround (described below)
+        - Used a library or polyfill
+        - Shipped it knowing it was broken for some users
+        - Changed the design to avoid the feature
+        - Dropped the feature
+        - Still stuck
+    validations:
+      required: true
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Workaround details
+      description: What you did instead, and what it costs (extra code, worse experience for some users, maintenance).
+
+  - type: dropdown
+    id: compliance
+    attributes:
+      label: Does this affect compliance?
+      options:
+        - Yes, it stops us meeting a requirement
+        - Yes, we meet it on paper but it fails for some users in practice
+        - Not sure
+        - No
+    validations:
+      required: true
+
+  - type: textarea
+    id: compliance-details
+    attributes:
+      label: Compliance details
+      description: If you answered yes, which standard, criterion or law, and how this affects it. For example WCAG 2.2 success criterion 4.1.2 (Name, Role, Value), EN 301 549, the European Accessibility Act, the ADA or Section 508. Tell us too if an audit, customer, procurement process or regulator raised it.
+
+  - type: input
+    id: mdn-page
+    attributes:
+      label: MDN page for the feature
+      description: Leave blank if there isn't one.
+      placeholder: https://developer.mozilla.org/en-US/docs/Web/...
+
+  - type: dropdown
+    id: baseline
+    attributes:
+      label: Baseline status shown on MDN
+      options:
+        - Baseline Widely available
+        - Baseline Newly available
+        - Limited availability
+        - No Baseline status shown
+        - Didn't check
+
+  - type: dropdown
+    id: compat-table
+    attributes:
+      label: Does MDN's browser compatibility table show the problem you hit?
+      options:
+        - No, it shows full support where it broke for me
+        - Partly, a note or partial-support flag covers it
+        - Yes, it shows no or partial support where it broke for me
+        - There's no compatibility table for this
+        - Didn't check
+
+  - type: textarea
+    id: links
+    attributes:
+      label: Existing bugs, test results or discussions
+      description: Related pain points here, browser or AT bug reports, ARIA-AT results, a11ysupport.io pages, web-platform-tests results, spec issues.
