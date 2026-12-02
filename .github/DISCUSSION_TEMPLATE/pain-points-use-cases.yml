@@ -1,11 +1,11 @@
-title: "[Pain point] "
+title: "[Accessibility Interop Pain Points] "
 body:
   - type: markdown
     attributes:
       value: |
         Thanks for sharing this. We're collecting accessibility interop pain points: places where the same code gives people a different accessible experience depending on the browser, assistive technology (AT) or operating system. We use these reports to understand where developers struggle and to look for patterns. **We can't fix bugs or pass them on to browsers or AT vendors from here.**
-
-        **One pain point per thread.** If you've hit more than one problem, post each one separately. If someone has already posted the same problem, reply in their thread instead with your setup (browser, AT, OS and versions), what you did about it, and any compliance impact.
+        
+        If someone has already posted the same problem, reply in their thread instead with your setup (browser, AT, OS and versions), what you did about it, and any compliance impact.
 
         Not sure it counts? Post it anyway. Partial reports help.
 
