@@ -21,7 +21,7 @@ body:
     id: context
     attributes:
       label: In what context?
-      description: How you were using it and what else was involved. For example, "aria-describedby on a button inside a <dialog> opened with showModal(), pointing at an element in a shadow root".
+      description: How you were using it and what else was involved. For example, "aria-describedby on a button inside a dialog opened with showModal()".
     validations:
       required: true
   - type: dropdown
