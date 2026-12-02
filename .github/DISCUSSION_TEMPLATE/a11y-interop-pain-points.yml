@@ -58,20 +58,6 @@ body:
     validations:
       required: true
 
-  - type: textarea
-    id: setups
-    attributes:
-      label: Where does it break, and where does it work?
-      description: List every browser, assistive technology or combination you tested, including the ones that work. Comparing them is how we find the interop gap. Leave out anything you didn't test.
-      placeholder: |
-        | Browser + version | AT + version | OS | Result |
-        |---|---|---|---|
-        | Chrome 142 | NVDA 2025.3 | Windows 11 | Works |
-        | Firefox 145 | NVDA 2025.3 | Windows 11 | State not announced |
-        | Safari 26 | VoiceOver | macOS 26 | Name not announced |
-    validations:
-      required: true
-
   - type: input
     id: repro-link
     attributes:
@@ -95,9 +81,9 @@ body:
       options:
         - Browser
         - Assistive technology
-        - Operating system accessibility API
+        - Operating system
         - The spec is unclear, missing or contradicts itself
-        - Docs or guidance are wrong or missing
+        - Docs or guidance is unclear, missing, contradicts itself or wrong
         - Testing tool
         - Don't know
 
@@ -138,6 +124,74 @@ body:
     attributes:
       label: Compliance details
       description: If you answered yes, which standard, criterion or law, and how this affects it. For example WCAG 2.2 success criterion 4.1.2 (Name, Role, Value), EN 301 549, the European Accessibility Act, the ADA or Section 508. Tell us too if an audit, customer, procurement process or regulator raised it.
+
+  - type: checkboxes
+    id: browsers
+    attributes:
+      label: Which browser(s) does it break on?
+      description: Tick all that apply.
+      options:
+        - label: Chrome
+        - label: Edge
+        - label: Firefox
+        - label: Safari
+        - label: Samsung Internet
+        - label: Opera
+        - label: None
+        - label: Other (add it in the versions box)
+
+  - type: Browser version &/or other browser
+    id: browser-version
+    attributes:
+      label: Browser version &/or other browser name
+      description: Leave blank if you don't know.
+      placeholder: v124.5 or Servo v1 or Servo
+
+  - type: checkboxes
+    id: operating-systems
+    attributes:
+      label: Which operating system(s) does it break on?
+      description: Tick all that apply.
+      options:
+        - label: Windows
+        - label: macOS
+        - label: iOS or iPadOS
+        - label: Android
+        - label: Linux
+        - label: None
+        - label: Other (add it in the versions box)
+
+  - type: OS version &/or other operating system
+    id: operating-system-version
+    attributes:
+      label: Operating system version &/or other operating system
+      description: Leave blank if you don't know.
+      placeholder: v11 or Chrome OS v1 or Chrome OS
+
+  - type: checkboxes
+    id: assistive-tech
+    attributes:
+      label: Which assistive technologies does it break on?
+      description: Tick all that apply.
+      options:
+        - label: NVDA
+        - label: JAWS
+        - label: Narrator
+        - label: VoiceOver (macOS)
+        - label: VoiceOver (iOS or iPadOS)
+        - label: Voice control (Dragon, Voice Access, Apple Voice Control)
+        - label: Screen magnifier (ZoomText, built-in zoom)
+        - label: Switch access
+        - label: No AT (keyboard only, zoom or display settings)
+        - label: Not applicable
+        - label: Other (add it in the versions box)
+
+  - type: AT version &/or other AT
+    id: at-version
+    attributes:
+      label: Assistive Technology version &/or other AT
+      description: Leave blank if you don't know.
+      placeholder: 2025.3 or Orca v1 or Orca
 
   - type: input
     id: mdn-page
